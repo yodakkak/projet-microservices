@@ -1,0 +1,8 @@
+# Configuration centralisee pour medical-record-service
+server:
+  port: 8083
+
+spring:
+  h2:
+    console:
+      enabled: true

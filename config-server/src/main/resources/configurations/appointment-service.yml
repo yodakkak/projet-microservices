@@ -1,0 +1,8 @@
+# Configuration centralisee pour appointment-service
+server:
+  port: 8082
+
+spring:
+  h2:
+    console:
+      enabled: true

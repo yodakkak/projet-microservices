@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion Hospitalière</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>&#9764; Système de Gestion Hospitalière</h1>
+    </header>
+
+    <nav>
+        <button class="tab active" data-tab="patients" onclick="showTab('patients')">Patients</button>
+        <button class="tab" data-tab="appointments" onclick="showTab('appointments')">Rendez-vous</button>
+        <button class="tab" data-tab="records" onclick="showTab('records')">Dossiers Médicaux</button>
+    </nav>
+
+    <main>
+
+        <!-- PATIENTS TAB -->
+        <section id="patients" class="tab-content active">
+            <div class="card">
+                <h2>Nouveau Patient</h2>
+                <form id="patient-form">
+                    <div class="form-row">
+                        <input type="text" id="p-nom" placeholder="Nom" required>
+                        <input type="text" id="p-prenom" placeholder="Prénom" required>
+                    </div>
+                    <div class="form-row">
+                        <input type="date" id="p-date" required>
+                        <input type="text" id="p-contact" placeholder="Contact" required>
+                    </div>
+                    <button type="submit">Ajouter</button>
+                </form>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h2>Liste des Patients</h2>
+                    <button onclick="loadPatients()">Actualiser</button>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nom</th>
+                            <th>Prénom</th>
+                            <th>Date de Naissance</th>
+                            <th>Contact</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="patients-table"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- APPOINTMENTS TAB -->
+        <section id="appointments" class="tab-content">
+            <div class="card">
+                <h2>Nouveau Rendez-vous</h2>
+                <form id="appointment-form">
+                    <div class="form-row">
+                        <input type="number" id="a-patientId" placeholder="ID du Patient" required>
+                        <input type="datetime-local" id="a-date" required>
+                    </div>
+                    <div class="form-row">
+                        <input type="text" id="a-motif" placeholder="Motif" required>
+                    </div>
+                    <button type="submit">Créer</button>
+                </form>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h2>Liste des Rendez-vous</h2>
+                    <div class="search-row">
+                        <input type="number" id="a-search-id" placeholder="ID du Patient">
+                        <button onclick="loadAppointments()">Rechercher</button>
+                    </div>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Patient ID</th>
+                            <th>Date</th>
+                            <th>Motif</th>
+                            <th>Statut</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="appointments-table"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- MEDICAL RECORDS TAB -->
+        <section id="records" class="tab-content">
+            <div class="card">
+                <h2>Nouveau Dossier Médical</h2>
+                <form id="record-form">
+                    <div class="form-row">
+                        <input type="number" id="r-patientId" placeholder="ID du Patient" required>
+                        <input type="date" id="r-date" required>
+                    </div>
+                    <div class="form-row">
+                        <input type="text" id="r-diagnostic" placeholder="Diagnostic" required>
+                    </div>
+                    <div class="form-row">
+                        <textarea id="r-description" placeholder="Description" rows="3" required></textarea>
+                    </div>
+                    <button type="submit">Ajouter</button>
+                </form>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h2>Historique Médical</h2>
+                    <div class="search-row">
+                        <input type="number" id="r-search-id" placeholder="ID du Patient">
+                        <button onclick="loadRecords()">Rechercher</button>
+                    </div>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Patient</th>
+                            <th>Diagnostic</th>
+                            <th>Description</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody id="records-table"></tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- PATIENT EDIT MODAL -->
+    <div id="modal-overlay" class="modal-overlay">
+        <div class="modal">
+            <h2>Modifier Patient</h2>
+            <input type="hidden" id="edit-id">
+            <div class="form-row">
+                <input type="text" id="edit-nom" placeholder="Nom" required>
+                <input type="text" id="edit-prenom" placeholder="Prénom" required>
+            </div>
+            <div class="form-row">
+                <input type="date" id="edit-date">
+                <input type="text" id="edit-contact" placeholder="Contact" required>
+            </div>
+            <div class="modal-actions">
+                <button onclick="closeModal()">Annuler</button>
+                <button class="btn-save" onclick="savePatient()">Enregistrer</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
